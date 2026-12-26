@@ -1,0 +1,16 @@
+{
+  "name": "clobr-kove",
+  "version": "1.0.1",
+  "description": "Kove v1.0.1 made by Clobr: Zero-dependency browser & Cloudflare Worker workspace for private rooms, chat, synchronized local cinema playback, social PDF/Markdown reading, and TURN/LiveKit voice.",
+  "license": "MIT",
+  "author": "Clobr (clobr.org)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs --local",
+    "test": "node --test tests/*.test.mjs",
+    "validate": "node scripts/validate-artifact.mjs"
+  }
+}

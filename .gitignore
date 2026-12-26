@@ -1,0 +1,10 @@
+wrangler.toml
+dist/
+worker/index.js
+site.tar.gz
+.env*
+.dev.vars*
+.wrangler/
+*.sqlite*
+node_modules/
+.DS_Store

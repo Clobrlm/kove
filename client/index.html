@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>Kove · Lounge</title>
+<link rel="stylesheet" href="/kove.css"><script src="/voice.js" defer></script><script src="/group-voice.js" defer></script><script src="/room.js" defer></script>
+</head>
+<body>
+<header><div class="brand"><svg width="39" height="36" viewBox="0 0 38 36" aria-hidden="true"><circle cx="20" cy="13" r="10" fill="#ffad82"/><path d="M2 22Q8 12 18 19T36 16V32H2Z" fill="#10131e"/><path d="M3 22Q8 16 18 22T35 19M3 29Q8 23 18 29T35 26" stroke="#83e2cf" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg>Kove</div>
+<div id="connection" role="status">Connecting…</div>
+<button id="chatToggle" title="Show or hide chat" aria-label="Toggle chat" aria-pressed="true"><i data-icon="chat"></i></button><button id="who" aria-label="Change display name"><span class="avatar" id="initial">G</span><span id="username">Guest</span><i data-icon="edit"></i></button></header>
+<main>
+<aside>
+<div class="textLinks"><h2>Text channels</h2><button data-channel="lounge" aria-current="true">#　general</button><button data-channel="theater">#　watch-chat</button><button data-channel="reading">#　book-club</button></div>
+<h2>Spaces</h2>
+<nav aria-label="Rooms">
+<button id="lounge" aria-current="page"><i data-icon="cup"></i>Lounge</button>
+<button id="theater"><i data-icon="film"></i>Movie theater</button>
+<button id="reading"><i data-icon="book"></i>Reading room</button>
+</nav>
+<div class="voice"><h2>Group voice</h2><div id="people"></div><p id="voiceInfo">Checking relay…</p><button id="join"><i data-icon="mic"></i><span>Join voice</span></button><button id="mute" hidden>Mute mic</button></div>
+<div class="privacy"><i data-icon="lock"></i>Private space</div>
+</aside>
+<section class="stage">
+<div id="reader" hidden><div id="filebar"><strong id="fileTitle"></strong><div><button id="pop" title="Open the local document in its own tab">Pop out</button><button id="changeDoc">Change</button><button id="endDoc">Close</button></div></div><div id="pages"></div></div>
+<input type="file" hidden id="docInput" accept=".pdf,.txt,.md,application/pdf,text/plain">
+<div id="scene"><div class="cover"><h1 id="roomTitle">Lounge</h1>
+<p id="intro">Hang out in voice, watch a movie or read together.</p>
+<button class="primary" id="watch"><i data-icon="play"></i><span>Open theater</span></button>
+</div><video id="screen" controls playsinline preload="metadata" hidden></video></div>
+<input type="file" hidden id="picker" multiple accept="video/*">
+<div id="tools" hidden><button id="prevMovie">Previous</button><button id="playMovie">Play</button><button id="nextMovie">Next</button><button id="replace">Choose videos</button><label><input type="checkbox" id="sync"> Sync playback</label><button id="eject">Stop</button></div>
+<div class="lineup"><div class="sectionTitle"><h2><span id="collection">Lineup</span> <span id="total"></span></h2><button id="new"><i data-icon="plus"></i>Add title</button></div><div id="titles"></div></div>
+</section>
+<section id="chat">
+<div class="sectionTitle"><label class="channelLabel"><select aria-label="Text channel" id="chatTitle"><option value="lounge"># general</option><option value="theater"># watch-chat</option><option value="reading"># book-club</option></select></label><button id="clear" aria-label="Clear my messages" title="Clear my messages"><i data-icon="trash"></i></button></div>
+<div id="log" role="log" aria-live="polite" aria-label="Chat history"></div>
+<form id="post"><input type="text" id="message" placeholder="Message #general" aria-label="Message" autocomplete="off" maxlength="800" required><button class="primary" aria-label="Send message" title="Send message"><i data-icon="send"></i></button></form>
+</section></main>
+<footer><button id="mobileVoice"><i data-icon="mic"></i><span>Voice</span></button><button id="mobileMute" hidden>Mute mic</button><span id="mobileStatus"></span></footer>
+<dialog id="sheet"><form id="edit"><h2 id="headline"></h2><p id="hint"></p><input id="entry" type="text" autocomplete="off" required><div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary" id="save">Save</button></div></form></dialog>
+<div id="audioRoot" hidden></div><div id="notice" role="status" hidden></div>
+</body></html>

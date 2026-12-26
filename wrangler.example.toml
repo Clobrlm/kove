@@ -1,0 +1,10 @@
+# Example Cloudflare Worker configuration for Kove (Made by Clobr)
+# Copy to wrangler.toml and substitute your own D1 database_id before deploying.
+name = "clobr-kove"
+main = "dist/worker.js"
+compatibility_date = "2026-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kove_rooms"
+database_id = "00000000-0000-0000-0000-000000000000"
